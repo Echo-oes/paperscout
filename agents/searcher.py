@@ -94,6 +94,12 @@ class SearcherAgent(ReActAgent):
                                                    if k != "papers"} | {"papers": f"<{len(args.get('papers', []))} 条>"})
             result = self.tools.call(action, args)
             observation = result.data if result.success else {"error": result.error}
+            # 透明标注：数据来自本地真实缓存（API 限流回退）还是本次实时调用
+            if result.success and action in ("arxiv_search", "semantic_scholar_search"):
+                cached_n = sum(1 for p in (result.data or []) if isinstance(p, dict) and p.get("_cache_hit"))
+                if cached_n:
+                    self.logger.log("CACHE_FALLBACK",
+                                    f"{action} 遇到 API 限流，回退到 {cached_n} 篇历史真实检索结果（非本次实时调用）")
             self.logger.observation(self.name, action, observation)
             history.append(f"Action {step}: {action}")
             history.append(f"Observation {step}: {json.dumps(observation, ensure_ascii=False, default=str)[:1000]}")
