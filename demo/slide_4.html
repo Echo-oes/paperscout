@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>PaperScout 演示 4</title><style>
+  :root{--ink:#1a2233;--sub:#5b6779;--acc:#2f6df6;--bg:#f5f7fb;--card:#fff;--line:#e3e9f2;--ok:#1a9d5a;--warn:#c2700a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;padding:32px;max-width:1080px;margin:auto}
+  .slide{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 32px;margin-bottom:28px;box-shadow:0 4px 18px rgba(30,50,90,.06)}
+  .tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--acc);border-radius:20px;padding:3px 12px;margin-bottom:10px}
+  h1{font-size:26px;margin-bottom:6px}h2{font-size:19px;margin:18px 0 8px;color:var(--acc)}
+  .sub{color:var(--sub);font-size:14px;margin-bottom:14px}
+  .term{background:#0e1626;color:#d6e2f5;border-radius:10px;padding:16px 18px;font-family:Consolas,monospace;font-size:13px;line-height:1.7;overflow-x:auto;white-space:pre-wrap}
+  .term .g{color:#7ee2a8}.term .y{color:#ffd479}.term .b{color:#79b8ff}.term .r{color:#ff8f8f}.term .dim{color:#7d8ba3}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+  th{background:#eef3ff;color:var(--ink)}
+  .kpi{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+  .kpi div{flex:1;min-width:130px;background:#eff4ff;border-radius:10px;padding:14px;text-align:center}
+  .kpi b{display:block;font-size:26px;color:var(--acc)}.kpi span{font-size:12px;color:var(--sub)}
+  .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .flow span{background:#eef3ff;border:1px solid #cfe0ff;border-radius:8px;padding:8px 14px;font-weight:600;font-size:14px}
+  .flow i{color:var(--acc);font-style:normal;font-weight:700}
+  a{color:var(--acc);word-break:break-all}
+  .pill{font-size:11px;padding:2px 8px;border-radius:12px;background:#e6f7ee;color:var(--ok);font-weight:600}
+  .pill.w{background:#fff3e0;color:var(--warn)}
+</style></head><body><div class="slide">
+  <span class="tag">演示 4 / 6 · F2/F3 真实检索结果</span>
+  <h2>带相关性分数的真实论文</h2>
+  <p class="sub">全部来自 arXiv 线上 API，链接可跳转；附可解释的相关性理由。</p>
+  <table>
+    <tr><th>#</th><th>标题</th><th>年份</th><th>相关性</th><th>链接</th></tr>
+    <tr><td>1</td><td>A Survey of Graph Neural Networks for Recommender Systems: Challenges, Methods, and Directions</td><td>2021</td><td><span class="pill">1.0</span></td><td><a href="https://arxiv.org/abs/2109.08233">arxiv.org/abs/2109.08233</a></td></tr>
+    <tr><td>2</td><td>Graph Neural Networks in Recommender Systems: A Survey</td><td>2020</td><td><span class="pill">1.0</span></td><td><a href="https://arxiv.org/abs/2011.02260">arxiv.org/abs/2011.02260</a></td></tr>
+    <tr><td>3</td><td>Graph Convolutional Neural Networks for Web-Scale Recommender Systems</td><td>2018</td><td><span class="pill">0.93</span></td><td><a href="https://arxiv.org/abs/1806.01973">arxiv.org/abs/1806.01973</a></td></tr>
+  </table>
+  <div class="term" style="margin-top:14px"><span class="g">[SUMMARIZE_DONE]</span> Writer 完成 8 条中文摘要（忠实于原文，可解释）</div>
+</div>
+
+</div></body></html>

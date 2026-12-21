@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>PaperScout 演示 1</title><style>
+  :root{--ink:#1a2233;--sub:#5b6779;--acc:#2f6df6;--bg:#f5f7fb;--card:#fff;--line:#e3e9f2;--ok:#1a9d5a;--warn:#c2700a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;padding:32px;max-width:1080px;margin:auto}
+  .slide{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 32px;margin-bottom:28px;box-shadow:0 4px 18px rgba(30,50,90,.06)}
+  .tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--acc);border-radius:20px;padding:3px 12px;margin-bottom:10px}
+  h1{font-size:26px;margin-bottom:6px}h2{font-size:19px;margin:18px 0 8px;color:var(--acc)}
+  .sub{color:var(--sub);font-size:14px;margin-bottom:14px}
+  .term{background:#0e1626;color:#d6e2f5;border-radius:10px;padding:16px 18px;font-family:Consolas,monospace;font-size:13px;line-height:1.7;overflow-x:auto;white-space:pre-wrap}
+  .term .g{color:#7ee2a8}.term .y{color:#ffd479}.term .b{color:#79b8ff}.term .r{color:#ff8f8f}.term .dim{color:#7d8ba3}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+  th{background:#eef3ff;color:var(--ink)}
+  .kpi{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+  .kpi div{flex:1;min-width:130px;background:#eff4ff;border-radius:10px;padding:14px;text-align:center}
+  .kpi b{display:block;font-size:26px;color:var(--acc)}.kpi span{font-size:12px;color:var(--sub)}
+  .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .flow span{background:#eef3ff;border:1px solid #cfe0ff;border-radius:8px;padding:8px 14px;font-weight:600;font-size:14px}
+  .flow i{color:var(--acc);font-style:normal;font-weight:700}
+  a{color:var(--acc);word-break:break-all}
+  .pill{font-size:11px;padding:2px 8px;border-radius:12px;background:#e6f7ee;color:var(--ok);font-weight:600}
+  .pill.w{background:#fff3e0;color:var(--warn)}
+</style></head><body><div class="slide">
+  <span class="tag">演示 1 / 6 · 系统概览</span>
+  <h1>PaperScout 智能文献调研助手</h1>
+  <p class="sub">基于 Hello-Agents 教程第 4/7/8/10/16 章思想的多智能体应用 · Python 3.10+ · 真实 arXiv / Semantic Scholar API</p>
+  <div class="flow">
+    <span>用户主题</span><i>→</i><span>Planner 规划</span><i>→</i><span>Searcher (ReAct)</span><i>→</i><span>Writer 撰写</span><i>→</i><span>Markdown 报告</span>
+  </div>
+  <h2>启动命令</h2>
+  <div class="term"><span class="dim">$</span> pip install -r requirements.txt
+<span class="dim">$</span> python main.py --topic <span class="y">"图神经网络在推荐系统中的应用"</span>
+<span class="g">[INIT]</span> PaperScout 初始化完成，模式=离线降级，工具=['arxiv_search','semantic_scholar_search','relevance_score','report_write']
+<span class="g">[VALIDATION]</span> OK
+<span class="g">[TASK_START]</span> 开始端到端调研：图神经网络在推荐系统中的应用</div>
+  <p class="sub" style="margin-top:12px">无 API Key 时自动进入离线降级模式；配置 Key 后无缝切换为生成式 LLM，检索真实性不受影响。</p>
+</div>
+
+</div></body></html>

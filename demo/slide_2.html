@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>PaperScout 演示 2</title><style>
+  :root{--ink:#1a2233;--sub:#5b6779;--acc:#2f6df6;--bg:#f5f7fb;--card:#fff;--line:#e3e9f2;--ok:#1a9d5a;--warn:#c2700a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;padding:32px;max-width:1080px;margin:auto}
+  .slide{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 32px;margin-bottom:28px;box-shadow:0 4px 18px rgba(30,50,90,.06)}
+  .tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--acc);border-radius:20px;padding:3px 12px;margin-bottom:10px}
+  h1{font-size:26px;margin-bottom:6px}h2{font-size:19px;margin:18px 0 8px;color:var(--acc)}
+  .sub{color:var(--sub);font-size:14px;margin-bottom:14px}
+  .term{background:#0e1626;color:#d6e2f5;border-radius:10px;padding:16px 18px;font-family:Consolas,monospace;font-size:13px;line-height:1.7;overflow-x:auto;white-space:pre-wrap}
+  .term .g{color:#7ee2a8}.term .y{color:#ffd479}.term .b{color:#79b8ff}.term .r{color:#ff8f8f}.term .dim{color:#7d8ba3}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+  th{background:#eef3ff;color:var(--ink)}
+  .kpi{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+  .kpi div{flex:1;min-width:130px;background:#eff4ff;border-radius:10px;padding:14px;text-align:center}
+  .kpi b{display:block;font-size:26px;color:var(--acc)}.kpi span{font-size:12px;color:var(--sub)}
+  .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .flow span{background:#eef3ff;border:1px solid #cfe0ff;border-radius:8px;padding:8px 14px;font-weight:600;font-size:14px}
+  .flow i{color:var(--acc);font-style:normal;font-weight:700}
+  a{color:var(--acc);word-break:break-all}
+  .pill{font-size:11px;padding:2px 8px;border-radius:12px;background:#e6f7ee;color:var(--ok);font-weight:600}
+  .pill.w{background:#fff3e0;color:var(--warn)}
+</style></head><body><div class="slide">
+  <span class="tag">演示 2 / 6 · F1 主题解析</span>
+  <h2>Planner：生成中英文检索关键词</h2>
+  <p class="sub">输入自然语言主题，自动生成 4 组检索词并附理由。</p>
+  <table>
+    <tr><th>#</th><th>中文</th><th>英文检索式</th><th>生成理由</th></tr>
+    <tr><td>1</td><td>图神经网络在推荐系统中的应用</td><td>Graph Neural Network Recommender System Application</td><td>完整主题，覆盖核心概念，保证召回</td></tr>
+    <tr><td>2</td><td>核心概念综述</td><td>Graph Neural Network Survey</td><td>补充综述类文献，建立领域全貌</td></tr>
+    <tr><td>3</td><td>核心概念应用</td><td>Graph Neural Application</td><td>补充应用类文献，覆盖落地场景</td></tr>
+    <tr><td>4</td><td>主题细分方向</td><td>Neural Network Recommender</td><td>细化检索粒度，提升相关性</td></tr>
+  </table>
+  <div class="term" style="margin-top:14px"><span class="g">[PLAN_DONE]</span> Planner 生成 4 组关键词
+<span class="b">[MESSAGE]</span> Planner → Searcher <span class="y">[task]</span> {"topic":"图神经网络在推荐系统中的应用","keywords":[4组]}</div>
+</div>
+
+</div></body></html>

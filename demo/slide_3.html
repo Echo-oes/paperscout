@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>PaperScout 演示 3</title><style>
+  :root{--ink:#1a2233;--sub:#5b6779;--acc:#2f6df6;--bg:#f5f7fb;--card:#fff;--line:#e3e9f2;--ok:#1a9d5a;--warn:#c2700a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;padding:32px;max-width:1080px;margin:auto}
+  .slide{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 32px;margin-bottom:28px;box-shadow:0 4px 18px rgba(30,50,90,.06)}
+  .tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--acc);border-radius:20px;padding:3px 12px;margin-bottom:10px}
+  h1{font-size:26px;margin-bottom:6px}h2{font-size:19px;margin:18px 0 8px;color:var(--acc)}
+  .sub{color:var(--sub);font-size:14px;margin-bottom:14px}
+  .term{background:#0e1626;color:#d6e2f5;border-radius:10px;padding:16px 18px;font-family:Consolas,monospace;font-size:13px;line-height:1.7;overflow-x:auto;white-space:pre-wrap}
+  .term .g{color:#7ee2a8}.term .y{color:#ffd479}.term .b{color:#79b8ff}.term .r{color:#ff8f8f}.term .dim{color:#7d8ba3}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+  th{background:#eef3ff;color:var(--ink)}
+  .kpi{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+  .kpi div{flex:1;min-width:130px;background:#eff4ff;border-radius:10px;padding:14px;text-align:center}
+  .kpi b{display:block;font-size:26px;color:var(--acc)}.kpi span{font-size:12px;color:var(--sub)}
+  .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .flow span{background:#eef3ff;border:1px solid #cfe0ff;border-radius:8px;padding:8px 14px;font-weight:600;font-size:14px}
+  .flow i{color:var(--acc);font-style:normal;font-weight:700}
+  a{color:var(--acc);word-break:break-all}
+  .pill{font-size:11px;padding:2px 8px;border-radius:12px;background:#e6f7ee;color:var(--ok);font-weight:600}
+  .pill.w{background:#fff3e0;color:var(--warn)}
+</style></head><body><div class="slide">
+  <span class="tag">演示 3 / 6 · F2 ReAct 检索循环</span>
+  <h2>Searcher：Thought → Action → Observation</h2>
+  <p class="sub">完整 T-A-O 链路记录于日志，最大迭代 6 次保护，真实工具调用，不编造数据。</p>
+  <div class="term"><span class="y">[THOUGHT 步骤1]</span> 先用首选关键词调用 arXiv 真实检索，建立候选文献池。
+<span class="b">[ACTION]</span> Searcher → <span class="g">arxiv_search</span>(query="Graph Neural Network Recommender System Application")
+<span class="g">[OBSERVATION]</span> ← 8 篇真实论文（标题/作者/年份/摘要/链接/原始XML片段）
+
+<span class="y">[THOUGHT 步骤2]</span> 单一数据源召回有限，调用 Semantic Scholar 补充候选。
+<span class="b">[ACTION]</span> Searcher → <span class="g">semantic_scholar_search</span>(...)
+<span class="r">[TOOL_ERROR]</span> HTTP 429 限流 → 记录错误，不伪造数据，继续用 arXiv 结果
+
+<span class="y">[THOUGHT 步骤3]</span> 调用相关性打分工具剔除离题条目。
+<span class="b">[ACTION]</span> Searcher → <span class="g">relevance_score</span>(papers=8, keywords=4)
+<span class="g">[OBSERVATION]</span> ← retained=8, dropped=0
+
+<span class="y">[THOUGHT 步骤4]</span> 证据充分，结束 ReAct 循环。
+<span class="g">[FINAL_ANSWER]</span> 检索完成 · 共 4 步</div>
+</div>
+
+</div></body></html>
