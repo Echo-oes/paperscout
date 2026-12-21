@@ -3,8 +3,12 @@
 > **项目名**：PaperScout 智能文献调研助手　**作者**：学号-姓名（请替换为本人信息）
 > **教程来源**：Datawhale《Hello-Agents——从零开始构建你的智能体》第十六章毕业设计选题（https://tonydeng.github.io/hello-agents/）
 > **任务依据**：《Agents（课程实践）教学任务书——基于 Hello-Agents 的多智能体应用设计与实现》
+> **在线仓库**：https://github.com/Echo-oes/paperscout （19 次提交）
+> **在线演示**：https://paperscout-research.app.workbuddy.host/?sharecode=OUOYOVFCBS （打开网址即可用，无需安装；`sharecode` 参数不能删）
 
 输入一个调研主题，PaperScout 自动完成**关键词生成 → 真实论文检索 → 相关性筛选 → 中文摘要 → 结构化报告**，并支持基于本次调研内容的对话追问。目标是把 2–3 小时的文献初调缩短到 5 分钟以内。
+
+不想装环境？直接打开上面的**在线演示**网址即可在浏览器里使用（底层为同一套多智能体核心与真实检索）。正式提交物仍以任务书要求为准，项目入口为 `main.py`。
 
 ---
 
@@ -84,6 +88,10 @@ python main.py --list-sessions
 ├── main.py              程序入口
 ├── config.py            环境变量/配置
 ├── pipeline.py          多智能体编排器
+├── 一键运行.bat          Windows 双击运行脚本（中文菜单，无需记命令）
+├── 使用说明书.md / .docx  详细使用说明书（v1.2）
+├── 设计文档.md / .docx   系统设计文档
+├── 开发文档.md / .docx   开发文档
 ├── helloagents/         自研轻量框架（LLM/工具/消息/ReAct/记忆/日志）
 ├── agents/              Planner / Searcher / Writer
 ├── tools/               arXiv / SemanticScholar / relevance / report_write
@@ -120,3 +128,5 @@ python main.py --list-sessions
 - [x] 日志含完整 Thought–Action–Observation 与智能体消息
 - [x] F5、F6 均已实现
 - [x] README / requirements / 评估表齐备
+- [x] 使用说明书 / 设计文档 / 开发文档齐备（MD + Word 双版本）
+- [x] 网页版在线演示可访问（见顶部在线地址）
