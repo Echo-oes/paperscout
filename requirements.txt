@@ -1,0 +1,5 @@
+# PaperScout 依赖清单（锁定版本）
+# 核心运行仅需 Python >= 3.10 标准库；以下为可选/评估增强依赖。
+python-dotenv==1.0.1
+requests==2.32.3
+pandas==2.2.3

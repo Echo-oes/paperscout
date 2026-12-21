@@ -1,0 +1,21 @@
+# 密钥与本地配置
+.env
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 运行产物（保留目录，忽略内容；示例见各目录 README）
+logs/*.jsonl
+memory/data/*.json
+memory/data/*.sqlite3
+reports/*.md
+evaluation/results/metrics.json
+
+# 系统
+.DS_Store
+Thumbs.db
