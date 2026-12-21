@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>M3 检查点：端到端调研与报告</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; font-family:'Microsoft YaHei','SimSun',sans-serif; background:#F4F6F9; color:#1F2937; }
+.page { width:1120px; min-height:720px; padding:38px 46px; margin:0 auto; background:#fff; }
+.hd { border-left:7px solid #1565C0; padding-left:18px; margin-bottom:8px; }
+.hd h1 { margin:0; font-size:26px; color:#0D47A1; }
+.hd .sub { color:#5B6B7E; font-size:14px; margin-top:6px; }
+.badge { display:inline-block; background:#E8F1FB; color:#1565C0; border:1px solid #BBDEF0;
+         border-radius:14px; padding:3px 12px; font-size:12px; margin:10px 0 18px; }
+.box { background:#FBFCFE; border:1px solid #E1E8F0; border-radius:10px; padding:18px 22px; margin-bottom:16px; }
+.box h2 { margin:0 0 12px; font-size:17px; color:#1565C0; }
+pre { font-family:Consolas,monospace; font-size:13px; line-height:1.7; color:#243447;
+      background:#0F2233; color:#D6E4F0; padding:16px 18px; border-radius:8px;
+      white-space:pre-wrap; margin:0; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th { background:#E3EAF3; color:#17324D; text-align:left; padding:8px 10px; border:1px solid #CBD8E6; }
+td { padding:7px 10px; border:1px solid #DCE4EE; }
+.tag { display:inline-block; background:#1565C0; color:#fff; border-radius:4px; padding:1px 8px; font-size:12px; margin-right:6px;}
+.ok { color:#1B8A3A; font-weight:bold; }
+.flow { display:flex; align-items:stretch; gap:10px; flex-wrap:wrap; }
+.node { flex:1; min-width:150px; background:#EAF2FB; border:2px solid #1565C0; border-radius:10px;
+        padding:14px 10px; text-align:center; }
+.node .t { font-size:16px; font-weight:bold; color:#0D47A1; }
+.node .d { font-size:12px; color:#456; margin-top:8px; line-height:1.6; }
+.arrow { align-self:center; font-size:22px; color:#1565C0; }
+.small { font-size:12px; color:#66788C; }
+ul { margin:6px 0; padding-left:22px; line-height:1.9; font-size:14px; }
+</style></head><body><div class="page">
+<div class="hd"><h1>M3 检查点：端到端调研与报告</h1><div class="sub">第 2 日 12:00 · 里程碑 M3</div></div>
+<div class="badge">M3 检查点 · 端到端跑通 + 报告产出</div>
+
+<div class="box"><h2>里程碑 M3（第 2 日 12:00）：端到端完整调研 + 报告产出</h2>
+<p class="small">检查要求：端到端跑通一次完整调研并产出报告。会话 ID：sess-20261221-084706-1909</p></div>
+<div class="box"><h2>① Planner 生成的检索关键词</h2>
+<table><thead><tr><th>#</th><th>中文</th><th>英文检索式</th></tr></thead><tbody><tr><td>1</td><td>图神经网络在推荐系统中的应用</td><td>Graph Neural Network Recommender System Application</td></tr><tr><td>2</td><td>核心概念综述</td><td>Graph Neural Network Survey</td></tr><tr><td>3</td><td>核心概念应用</td><td>Graph Neural Application</td></tr><tr><td>4</td><td>主题细分方向</td><td>Neural Network Recommender</td></tr></tbody></table></div>
+<div class="box"><h2>② 报告三节结构（reports/sess-20261221-084706-1909.md）</h2><pre># PaperScout 调研报告：图神经网络在推荐系统中的应用
+
+## 检索关键词
+  4 组中英文关键词（见上表）
+
+## 一、领域概况
+  [1]~[8] 真实论文引用，含年份
+
+## 二、代表工作
+  逐篇：作者 / 年份 / 来源 / 相关性 / 真实链接 / 中文摘要
+
+## 三、趋势小结
+  基于已检索论文归纳</pre></div>
+<div class="box"><h2>③ 端到端运行证据</h2><ul>
+<li><span class="ok">✓</span> ReAct 步数：4 步（Thought→Action→Observation 完整）</li>
+<li><span class="ok">✓</span> 引用文献：8 篇，链接真实可跳转</li>
+<li><span class="ok">✓</span> 会话记忆落盘：memory/data/sess-20261221-084706-1909.json</li>
+<li><span class="ok">✓</span> 运行日志：logs/run_sess-20261221-084706-1909.jsonl</li>
+</ul></div>
+
+</div></body></html>
