@@ -7,7 +7,7 @@ import uuid
 from pathlib import Path
 from typing import Any
 
-from config import LOG_DIR
+from config import LOG_DIR, S2_API_KEY
 from helloagents import LLMClient, MessageBus, EventLogger, SessionMemory, ToolRegistry
 from tools import ArxivSearchTool, SemanticScholarTool, RelevanceTool, ReportWriteTool
 from agents import PlannerAgent, SearcherAgent, WriterAgent
@@ -32,7 +32,7 @@ class PaperScout:
         self.llm = LLMClient()
         self.tools = ToolRegistry()
         self.tools.register(ArxivSearchTool())
-        self.tools.register(SemanticScholarTool())
+        self.tools.register(SemanticScholarTool(api_key=S2_API_KEY))
         self.tools.register(RelevanceTool())
         self.tools.register(ReportWriteTool())
         self.logger = EventLogger(LOG_DIR / f"run_{self.session_id}.jsonl",

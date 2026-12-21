@@ -39,6 +39,8 @@ LLM_API_KEY = _get("OPENAI_API_KEY", "DEEPSEEK_API_KEY", "DASHSCOPE_API_KEY",
 LLM_BASE_URL = _get("OPENAI_BASE_URL", "LLM_BASE_URL",
                     default="https://api.deepseek.com/v1")
 LLM_MODEL = _get("OPENAI_MODEL", "LLM_MODEL", default="deepseek-chat")
+# Semantic Scholar 可选密钥（匿名调用常遇 429）
+S2_API_KEY = _get("S2_API_KEY", "SEMANTIC_SCHOLAR_API_KEY")
 
 # 运行参数
 MAX_ITERATIONS = int(_get("PAPERSCOUT_MAX_ITERATIONS", default="6"))

@@ -9,13 +9,10 @@ __pycache__/
 .venv/
 venv/
 
-# 运行产物（保留目录，忽略内容；示例见各目录 README）
-logs/*.jsonl
-memory/data/*.json
-memory/data/*.sqlite3
-reports/*.md
-evaluation/results/metrics.json
-
 # 系统
 .DS_Store
 Thumbs.db
+
+# 说明：logs/ memory/data/ reports/ evaluation/results/ 中的运行产物
+# 属于任务书要求的交付证据（日志、落盘记忆、报告示例、指标表），
+# 需随仓库提交，故不忽略。
