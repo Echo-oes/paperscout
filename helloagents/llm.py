@@ -160,6 +160,57 @@ _SUMMARY_PATTERNS = [
 ]
 
 _EN2ZH = {v.lower(): k for k, v in _GLOSSARY.items()}
+# 同一个英文值对应多个中文键时，上面的推导会保留最后一个（如 LLM），这里纠正为更完整的中文名
+_EN2ZH.update({
+    "large language model": "大语言模型", "llm": "大语言模型",
+    "multi-agent": "多智能体", "graph neural network": "图神经网络",
+    "retrieval-augmented generation": "检索增强", "question answering": "问答",
+    "federated learning": "联邦学习",
+})
+
+# 离线摘要专用：学术摘要高频通用词/短语（只做忠实直译，不新增原文没有的结论）。
+# 与 _EN2ZH 分开，避免影响中文主题→英文检索词的生成。
+_SUMMARY_EN2ZH = {
+    "agents": "智能体", "agent": "智能体", "based": "基于", "recently": "近期",
+    "attracted": "吸引", "attention": "关注", "research": "研究", "industry": "产业",
+    "communities": "群体", "community": "群体", "original": "原始的",
+    "featured": "以…为特征", "self-evolving": "自进化", "capability": "能力",
+    "basis": "基础", "solving": "解决", "real-world": "真实世界",
+    "problems": "问题", "problem": "问题", "need": "需要", "needs": "需要",
+    "long-term": "长期", "complex": "复杂", "interactions": "交互", "interaction": "交互",
+    "mechanisms": "机制", "mechanism": "机制", "proposed": "提出的", "promising": "有前景的",
+    "scattered": "分散的", "different": "不同的", "papers": "论文", "paper": "论文",
+    "lacks": "缺乏", "lack": "缺乏", "systematic": "系统的", "review": "综述",
+    "summarize": "总结", "compare": "比较", "works": "工作", "work": "工作",
+    "holistic": "整体", "perspective": "视角", "failing": "未能", "abstract": "提炼",
+    "common": "共性", "effective": "有效的", "designing": "设计", "patterns": "模式",
+    "inspiring": "启发", "future": "未来", "studies": "研究", "study": "研究",
+    "bridge": "弥合", "gap": "空白", "comprehensive": "全面的", "survey": "综述",
+    "specific": "具体地", "discuss": "讨论", "systematically": "系统地", "evaluate": "评估",
+    "present": "提出", "applications": "应用", "application": "应用", "important": "重要",
+    "role": "作用", "limitations": "局限", "existing": "现有", "analysis": "分析",
+    "advances": "进展", "field": "领域", "create": "构建", "repository": "代码仓库",
+    "results": "结果", "result": "结果", "show": "表明", "shows": "表明",
+    "demonstrate": "证明", "experiments": "实验", "experiment": "实验",
+    "outperform": "优于", "approach": "方法", "method": "方法", "model": "模型",
+    "framework": "框架", "performance": "性能", "efficiency": "效率",
+    "accuracy": "准确率", "datasets": "数据集", "dataset": "数据集",
+    "benchmarks": "基准", "benchmark": "基准", "we": "我们", "our": "我们的",
+    "this": "该", "these": "这些", "it": "其", "its": "其", "and": "并", "or": "或",
+    "with": "结合", "without": "无需", "from": "从", "into": "用于",
+    "that": "该", "which": "该", "where": "其中", "while": "而", "also": "还",
+    "then": "随后", "first": "首先", "finally": "最后", "in": "在", "of": "的",
+    "for": "用于", "on": "基于", "as": "作为", "to": "以", "by": "通过",
+    "can": "可", "is": "是", "are": "是", "be": "为", "have": "具有", "has": "具有",
+    "more": "更多", "most": "最", "between": "之间", "among": "之中",
+    "through": "通过", "using": "使用", "used": "使用", "use": "使用",
+    "based on": "基于", "in this paper": "本文", "in this work": "本文",
+    "state-of-the-art": "当前最优水平", "long short-term": "长短时",
+    "much": "大量", "many": "许多", "the": "该", "their": "其", "they": "其",
+    "environment": "环境", "environments": "环境", "llms": "大语言模型",
+    "llm": "大语言模型", "large language model": "大语言模型",
+    "featured in": "以…为特征", "a wide range of": "广泛的",
+}
 
 
 def _to_english(text: str) -> str:
@@ -277,6 +328,9 @@ class OfflineLLM(BaseLLM):
             zh = re.sub(pattern, cn, zh, flags=re.I)
         # 2) 术语词典替换（长词优先，避免 "Graph" 抢占 "Graph Neural Network"）
         for en, zhword in sorted(_EN2ZH.items(), key=lambda kv: -len(kv[0])):
+            zh = re.sub(rf"\b{re.escape(en)}\b", zhword, zh, flags=re.I)
+        # 2b) 学术摘要通用词直译（长词优先），进一步减少残留英文
+        for en, zhword in sorted(_SUMMARY_EN2ZH.items(), key=lambda kv: -len(kv[0])):
             zh = re.sub(rf"\b{re.escape(en)}\b", zhword, zh, flags=re.I)
         # 3) 收尾规整：去掉多余空格，避免句首残留英文小写连接词
         zh = re.sub(r"\s{2,}", " ", zh).strip()
