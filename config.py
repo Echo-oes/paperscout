@@ -47,6 +47,9 @@ MAX_ITERATIONS = int(_get("PAPERSCOUT_MAX_ITERATIONS", default="6"))
 MAX_RESULTS = int(_get("PAPERSCOUT_MAX_RESULTS", default="8"))
 RELEVANCE_THRESHOLD = float(_get("PAPERSCOUT_RELEVANCE_THRESHOLD", default="0.10"))
 REQUEST_TIMEOUT = int(_get("PAPERSCOUT_REQUEST_TIMEOUT", default="30"))
+# 故障演示开关：设为 1 时让检索接口模拟超时，用于验收 B4「模拟接口超时不崩溃」；
+# 仅影响演示，默认关闭，不改变真实检索行为。
+SIMULATE_TIMEOUT = _get("PAPERSCOUT_SIMULATE_TIMEOUT", default="0") == "1"
 
 # 目录
 LOG_DIR = ROOT / "logs"

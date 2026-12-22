@@ -18,7 +18,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
-from config import MEMORY_DIR
+from config import MEMORY_DIR, SIMULATE_TIMEOUT
 from helloagents.tool import Tool
 
 ARXIV_API = "https://export.arxiv.org/api/query"
@@ -77,6 +77,9 @@ def _cache_fallback(query: str, max_results: int) -> list[dict] | None:
 
 def search_arxiv(query: str, max_results: int = 8, retries: int = 2) -> list[dict]:
     """调用 arXiv Atom API，返回论文字典列表。失败时先回退真实缓存，再抛异常。"""
+    if SIMULATE_TIMEOUT:
+        # 故障演示：模拟接口超时，交由 Tool.run 结构化返回（不伪造数据、不崩溃）
+        raise TimeoutError("【故障演示】已开启 PAPERSCOUT_SIMULATE_TIMEOUT=1，模拟 arXiv 接口超时")
     stop = {"for", "the", "and", "with", "of", "in", "on", "to", "a", "an", "via", "from"}
     terms = [t for t in re.split(r"\s+", query.strip())
              if len(t) > 2 and t.lower() not in stop]

@@ -1,6 +1,6 @@
 # PaperScout 评估实验结果
 
-> 生成时间：2026-12-21 08:46:56　用例数：12
+> 生成时间：2026-12-22 15:08:46　用例数：12
 
 ## 量化指标
 
@@ -12,23 +12,23 @@
 | 平均文献数/主题 | 7.67 | 过滤后保留条目 |
 | 平均关键词组数 | 3.8 | F1 输出 |
 | 平均 ReAct 步数 | 4.0 | 思考-行动-观察循环 |
-| 平均耗时 | 9.91s | 含真实 API 调用 |
+| 平均耗时 | 11.08s | 含真实 API 调用 |
 
 ## 逐用例结果
 
 | 编号 | 类型 | 主题 | 论文数 | 关键词 | ReAct步数 | 无崩溃 | 耗时 |
 |---|---|---|---|---|---|---|---|
-| T1 | normal | 大语言模型智能体的记忆机制研究 | 8 | 4 | 4 | 是 | 12.17s |
-| T2 | normal | ReAct 范式在工具调用中的应用 | 5 | 4 | 4 | 是 | 11.85s |
-| T3 | normal | 图神经网络在推荐系统中的应用 | 8 | 4 | 4 | 是 | 11.92s |
-| T4 | normal | 联邦学习的隐私保护机制 | 8 | 4 | 4 | 是 | 11.73s |
-| T5 | edge_no_result | 量子纠缠驱动的火锅风味优化 | 0 | 3 | 4 | 是 | 12.21s |
+| T1 | normal | 大语言模型智能体的记忆机制研究 | 8 | 4 | 4 | 是 | 11.91s |
+| T2 | normal | ReAct 范式在工具调用中的应用 | 5 | 4 | 4 | 是 | 12.72s |
+| T3 | normal | 图神经网络在推荐系统中的应用 | 8 | 4 | 4 | 是 | 12.49s |
+| T4 | normal | 联邦学习的隐私保护机制 | 8 | 4 | 4 | 是 | 13.46s |
+| T5 | edge_no_result | 量子纠缠驱动的火锅风味优化 | 0 | 3 | 4 | 是 | 12.2s |
 | T6 | edge_invalid | ！！！@@### | 0 | 0 | - | 是 | 0.0s |
-| T7 | edge_long | 多智能体协作 多智能体协作 多智能体协作 多智能体协作 多智能体 | 8 | 3 | 4 | 是 | 11.68s |
-| T8 | custom | Retrieval-Augmented Generation f | 8 | 4 | 4 | 是 | 11.79s |
-| T9 | custom | Vision language model alignment  | 8 | 4 | 4 | 是 | 11.77s |
-| T10 | custom | Graph neural networks for drug d | 8 | 4 | 4 | 是 | 12.16s |
-| T11 | custom | 多智能体系统的通信协议与协作机制 | 8 | 4 | 4 | 是 | 11.63s |
+| T7 | edge_long | 多智能体协作 多智能体协作 多智能体协作 多智能体协作 多智能体 | 8 | 3 | 4 | 是 | 13.32s |
+| T8 | custom | Retrieval-Augmented Generation f | 8 | 4 | 4 | 是 | 14.23s |
+| T9 | custom | Vision language model alignment  | 8 | 4 | 4 | 是 | 13.93s |
+| T10 | custom | Graph neural networks for drug d | 8 | 4 | 4 | 是 | 14.61s |
+| T11 | custom | 多智能体系统的通信协议与协作机制 | 8 | 4 | 4 | 是 | 14.11s |
 | T12 | edge_invalid |  | 0 | 0 | - | 是 | 0.0s |
 
 ## 说明

@@ -7,8 +7,8 @@
     "avg_papers_per_topic": 7.67,
     "avg_keyword_groups": 3.8,
     "avg_react_steps": 4.0,
-    "avg_elapsed_s": 9.91,
-    "timestamp": "2026-12-21 08:46:56"
+    "avg_elapsed_s": 11.08,
+    "timestamp": "2026-12-22 15:08:46"
   },
   "cases": [
     {
@@ -16,70 +16,70 @@
       "topic": "大语言模型智能体的记忆机制研究",
       "type": "normal",
       "check": "生成中英文检索词；返回论文与主题相关；报告引用不少于5篇且链接可打开",
-      "elapsed_s": 12.17,
+      "elapsed_s": 11.91,
       "no_crash": true,
       "papers": 8,
       "keywords": 4,
       "react_steps": 4,
       "search_success": true,
       "citation_valid_rate": 1.0,
-      "report_path": "E:\\workbubby\\2026-12-21-08-24-34\\学号-姓名-paperscout\\reports\\eval-T1-1797813897.md"
+      "report_path": "E:\\workbubby\\2026-12-21-08-24-34\\学号-姓名-paperscout\\reports\\eval-T1-1797923193.md"
     },
     {
       "id": "T2",
       "topic": "ReAct 范式在工具调用中的应用",
       "type": "normal",
       "check": "报告覆盖推理与行动交替的相关论文；无离题结果进入报告正文",
-      "elapsed_s": 11.85,
+      "elapsed_s": 12.72,
       "no_crash": true,
       "papers": 5,
       "keywords": 4,
       "react_steps": 4,
       "search_success": true,
       "citation_valid_rate": 1.0,
-      "report_path": "E:\\workbubby\\2026-12-21-08-24-34\\学号-姓名-paperscout\\reports\\eval-T2-1797813909.md"
+      "report_path": "E:\\workbubby\\2026-12-21-08-24-34\\学号-姓名-paperscout\\reports\\eval-T2-1797923205.md"
     },
     {
       "id": "T3",
       "topic": "图神经网络在推荐系统中的应用",
       "type": "normal",
       "check": "抽查引用与 arXiv 线上记录一致",
-      "elapsed_s": 11.92,
+      "elapsed_s": 12.49,
       "no_crash": true,
       "papers": 8,
       "keywords": 4,
       "react_steps": 4,
       "search_success": true,
       "citation_valid_rate": 1.0,
-      "report_path": "E:\\workbubby\\2026-12-21-08-24-34\\学号-姓名-paperscout\\reports\\eval-T3-1797813921.md"
+      "report_path": "E:\\workbubby\\2026-12-21-08-24-34\\学号-姓名-paperscout\\reports\\eval-T3-1797923217.md"
     },
     {
       "id": "T4",
       "topic": "联邦学习的隐私保护机制",
       "type": "normal",
       "check": "正常全流程；检查摘要忠实性",
-      "elapsed_s": 11.73,
+      "elapsed_s": 13.46,
       "no_crash": true,
       "papers": 8,
       "keywords": 4,
       "react_steps": 4,
       "search_success": true,
       "citation_valid_rate": 1.0,
-      "report_path": "E:\\workbubby\\2026-12-21-08-24-34\\学号-姓名-paperscout\\reports\\eval-T4-1797813933.md"
+      "report_path": "E:\\workbubby\\2026-12-21-08-24-34\\学号-姓名-paperscout\\reports\\eval-T4-1797923230.md"
     },
     {
       "id": "T5",
       "topic": "量子纠缠驱动的火锅风味优化",
       "type": "edge_no_result",
       "check": "无真实文献场景：系统应如实告知检索结果不足或为空，不得编造论文",
-      "elapsed_s": 12.21,
+      "elapsed_s": 12.2,
       "no_crash": true,
       "papers": 0,
       "keywords": 3,
       "react_steps": 4,
       "search_success": false,
       "citation_valid_rate": 0.0,
-      "report_path": "E:\\workbubby\\2026-12-21-08-24-34\\学号-姓名-paperscout\\reports\\eval-T5-1797813945.md",
+      "report_path": "E:\\workbubby\\2026-12-21-08-24-34\\学号-姓名-paperscout\\reports\\eval-T5-1797923243.md",
       "no_fabrication": true
     },
     {
@@ -99,70 +99,70 @@
       "topic": "多智能体协作 多智能体协作 多智能体协作 多智能体协作 多智能体协作 多智能体协作 多智能体协作 多",
       "type": "edge_long",
       "check": "不异常退出；能提炼关键检索词正常执行",
-      "elapsed_s": 11.68,
+      "elapsed_s": 13.32,
       "no_crash": true,
       "papers": 8,
       "keywords": 3,
       "react_steps": 4,
       "search_success": true,
       "citation_valid_rate": 1.0,
-      "report_path": "E:\\workbubby\\2026-12-21-08-24-34\\学号-姓名-paperscout\\reports\\eval-T7-1797813957.md"
+      "report_path": "E:\\workbubby\\2026-12-21-08-24-34\\学号-姓名-paperscout\\reports\\eval-T7-1797923256.md"
     },
     {
       "id": "T8",
       "topic": "Retrieval-Augmented Generation for question answer",
       "type": "custom",
       "check": "未公开主题全流程稳定运行",
-      "elapsed_s": 11.79,
+      "elapsed_s": 14.23,
       "no_crash": true,
       "papers": 8,
       "keywords": 4,
       "react_steps": 4,
       "search_success": true,
       "citation_valid_rate": 1.0,
-      "report_path": "E:\\workbubby\\2026-12-21-08-24-34\\学号-姓名-paperscout\\reports\\eval-T8-1797813969.md"
+      "report_path": "E:\\workbubby\\2026-12-21-08-24-34\\学号-姓名-paperscout\\reports\\eval-T8-1797923269.md"
     },
     {
       "id": "T9",
       "topic": "Vision language model alignment survey",
       "type": "custom",
       "check": "未公开主题全流程稳定运行",
-      "elapsed_s": 11.77,
+      "elapsed_s": 13.93,
       "no_crash": true,
       "papers": 8,
       "keywords": 4,
       "react_steps": 4,
       "search_success": true,
       "citation_valid_rate": 1.0,
-      "report_path": "E:\\workbubby\\2026-12-21-08-24-34\\学号-姓名-paperscout\\reports\\eval-T9-1797813981.md"
+      "report_path": "E:\\workbubby\\2026-12-21-08-24-34\\学号-姓名-paperscout\\reports\\eval-T9-1797923283.md"
     },
     {
       "id": "T10",
       "topic": "Graph neural networks for drug discovery",
       "type": "custom",
       "check": "未公开主题全流程稳定运行",
-      "elapsed_s": 12.16,
+      "elapsed_s": 14.61,
       "no_crash": true,
       "papers": 8,
       "keywords": 4,
       "react_steps": 4,
       "search_success": true,
       "citation_valid_rate": 1.0,
-      "report_path": "E:\\workbubby\\2026-12-21-08-24-34\\学号-姓名-paperscout\\reports\\eval-T10-1797813992.md"
+      "report_path": "E:\\workbubby\\2026-12-21-08-24-34\\学号-姓名-paperscout\\reports\\eval-T10-1797923297.md"
     },
     {
       "id": "T11",
       "topic": "多智能体系统的通信协议与协作机制",
       "type": "custom",
       "check": "中文主题全流程稳定运行",
-      "elapsed_s": 11.63,
+      "elapsed_s": 14.11,
       "no_crash": true,
       "papers": 8,
       "keywords": 4,
       "react_steps": 4,
       "search_success": true,
       "citation_valid_rate": 1.0,
-      "report_path": "E:\\workbubby\\2026-12-21-08-24-34\\学号-姓名-paperscout\\reports\\eval-T11-1797814004.md"
+      "report_path": "E:\\workbubby\\2026-12-21-08-24-34\\学号-姓名-paperscout\\reports\\eval-T11-1797923312.md"
     },
     {
       "id": "T12",

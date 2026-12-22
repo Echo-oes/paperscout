@@ -1,0 +1,82 @@
+{
+  "session_id": "sess-20261222-150611-6234",
+  "created_at": 1797923171.7896228,
+  "topic": "大语言模型智能体的记忆机制研究",
+  "keywords": [
+    {
+      "en": "Large Language Model Agent Memory Mechanism Research",
+      "zh": "大语言模型智能体的记忆机制研究",
+      "reason": "完整主题，覆盖核心概念（LLM、记忆机制、机制、研究）以保证召回"
+    },
+    {
+      "en": "Large Language Model Survey",
+      "zh": "核心概念综述",
+      "reason": "补充综述类文献，便于快速建立领域全貌（Survey 召回 survey/review 类论文）"
+    },
+    {
+      "en": "Large Language Application",
+      "zh": "核心概念应用",
+      "reason": "补充应用类文献，覆盖落地场景（Application 召回实证/应用论文）"
+    },
+    {
+      "en": "Language Model Agent",
+      "zh": "主题细分方向",
+      "reason": "调整词序与粒度，扩大同义表述覆盖，提升相关性召回"
+    }
+  ],
+  "papers": [],
+  "conclusions": [
+    "基于 0 篇真实文献，年份信息有限。主要方向包括：Language Model Agent、Large Language Application、Large Language Model Agent Memory Mechanism Research、Large Language Model Survey。趋势结论仅归纳自上述检索结果。"
+  ],
+  "report_path": "E:\\workbubby\\2026-12-21-08-24-34\\学号-姓名-paperscout\\reports\\sess-20261222-150611-6234.md",
+  "qa_history": [],
+  "search_count": 0,
+  "filtered": {
+    "kept": [],
+    "dropped": [],
+    "stats": {
+      "input": 0,
+      "kept": 0,
+      "dropped": 0,
+      "threshold": 0.1
+    }
+  },
+  "raw_search": {
+    "steps": 4,
+    "keywords": [
+      {
+        "en": "Large Language Model Agent Memory Mechanism Research",
+        "zh": "大语言模型智能体的记忆机制研究",
+        "reason": "完整主题，覆盖核心概念（LLM、记忆机制、机制、研究）以保证召回"
+      },
+      {
+        "en": "Large Language Model Survey",
+        "zh": "核心概念综述",
+        "reason": "补充综述类文献，便于快速建立领域全貌（Survey 召回 survey/review 类论文）"
+      },
+      {
+        "en": "Large Language Application",
+        "zh": "核心概念应用",
+        "reason": "补充应用类文献，覆盖落地场景（Application 召回实证/应用论文）"
+      },
+      {
+        "en": "Language Model Agent",
+        "zh": "主题细分方向",
+        "reason": "调整词序与粒度，扩大同义表述覆盖，提升相关性召回"
+      }
+    ],
+    "papers": [],
+    "topic": "大语言模型智能体的记忆机制研究",
+    "filtered": {
+      "kept": [],
+      "dropped": [],
+      "stats": {
+        "input": 0,
+        "kept": 0,
+        "dropped": 0,
+        "threshold": 0.1
+      }
+    }
+  },
+  "overview": ""
+}

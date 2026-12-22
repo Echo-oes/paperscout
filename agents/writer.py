@@ -72,26 +72,53 @@ class WriterAgent(BaseAgent):
         self.logger.log("REPORT_DONE", f"报告已生成：{result.data['path']}")
         return result.data
 
-    def followup(self, session: SessionMemory, question: str) -> str:
-        context = session.context_for_followup()
-        # 范围判定：把问题映射到已有论文标题/摘要/中文摘要的词项上
+    @staticmethod
+    def _judge_scope(question: str, context: str) -> tuple[bool, dict]:
+        """范围判定：把问题词项映射到「已检索论文」证据块，返回 (是否范围内, 证据)。
+
+        证据包含命中词项、命中论文编号与数量，写入日志后可现场核对
+        （对应 A5 超范围明确拒绝、B3 复用记忆不重复检索）。
+        """
         import re
         from helloagents.llm import _to_english
         ctx = context.lower()
         en_tokens = {w.lower() for w in re.findall(r"[A-Za-z]{4,}", question)}
         en_translated = {w.lower() for w in re.findall(r"[A-Za-z]{4,}", _to_english(question))}
         zh_tokens = {w for w in re.findall(r"[\u4e00-\u9fff]{2,}", question)}
-        # 中文以 bigram 匹配上下文（中文摘要里含"记忆""智能体"等词）
-        zh_hits = 0
-        for w in zh_tokens:
-            for i in range(len(w) - 1):
-                if w[i:i + 2] in ctx:
-                    zh_hits += 1
-        en_hits = sum(1 for t in (en_tokens | en_translated) if t in ctx)
-        in_scope = (en_hits >= 1) or (zh_hits >= 1)
+        zh_bigrams = {w[i:i + 2] for w in zh_tokens for i in range(len(w) - 1)}
+        terms = sorted(en_tokens | en_translated | zh_bigrams)
+
+        # 按 [n] 切分论文证据块（context_for_followup 的标记格式）
+        blocks = re.split(r"(?m)^\[(\d+)\]\s", context)
+        papers: list[tuple[str, str]] = []
+        for i in range(1, len(blocks) - 1, 2):
+            papers.append((blocks[i], blocks[i + 1].lower()))
+
+        def _hits(text: str) -> list[str]:
+            return [t for t in terms if t and t in text]
+
+        matched: list[dict] = []
+        for pid, body in papers:
+            hit = _hits(body)
+            if hit:
+                matched.append({"paper": pid, "terms": hit[:8]})
+        # 主题行命中也计入（问题直接复述调研主题时）
+        theme_hits = _hits(ctx.split("\n", 1)[0])
+        in_scope = bool(matched) or bool(theme_hits)
+        evidence = {"terms": terms[:12], "matched_papers": len(matched),
+                    "matched": matched[:6], "theme_terms": theme_hits[:6],
+                    "basis": "已检索论文证据" if matched else ("主题行" if theme_hits else "无证据")}
+        return in_scope, evidence
+
+    def followup(self, session: SessionMemory, question: str) -> str:
+        context = session.context_for_followup()
+        in_scope, evidence = self._judge_scope(question, context)
         answer = self.llm.answer_followup(question, context, in_scope)
         session.add_qa(question, answer)
         self.bus.send("User", "Writer", question, kind="question")
         self.bus.send("Writer", "User", answer, kind="answer")
-        self.logger.log("FOLLOWUP", f"追问：{question[:80]}", {"in_scope": in_scope, "answer": answer[:300]})
+        self.logger.log("SCOPE_JUDGE", f"追问范围判定：{'范围内' if in_scope else '超范围'}",
+                        {"question": question[:120], "evidence": evidence})
+        self.logger.log("FOLLOWUP", f"追问：{question[:80]}",
+                        {"in_scope": in_scope, "answer": answer[:300]})
         return answer

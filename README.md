@@ -25,6 +25,12 @@
 
 系统性技术要求：多智能体协作（3 个）、ReAct 循环（Thought–Action–Observation，最大迭代保护）、4 个带校验与异常返回的显式工具、JSON+SQLite 记忆持久化。
 
+**鲁棒性 / 边界验收（对应 B4）**：无效输入、空输入、接口超时三类现场操作均不崩溃并给出明确提示；
+- 输入校验：`validate_topic()` 拦截纯符号/空主题，超长主题截断不中断；
+- 接口超时：`PAPERSCOUT_SIMULATE_TIMEOUT=1` 可稳定模拟 arXiv 超时，异常被 `Tool.run` 结构化返回为 `TOOL_ERROR` 写入日志，不伪造数据；
+- 一键演练：`python demo/boundary_check.py`（3/3 项退出码受控、无 Traceback）。
+- 追问范围判定：`SCOPE_JUDGE` 事件记录命中论文编号与词项证据，超范围明确拒绝（A5/B3 可追溯）。
+
 ## 2. 架构
 
 ```
@@ -130,3 +136,4 @@ python main.py --list-sessions
 - [x] README / requirements / 评估表齐备
 - [x] 使用说明书 / 设计文档 / 开发文档齐备（MD + Word 双版本）
 - [x] 网页版在线演示可访问（见顶部在线地址）
+- [x] 边界鲁棒性演练 `python demo/boundary_check.py` 通过（3/3 无异常退出）

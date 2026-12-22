@@ -94,7 +94,70 @@ _GLOSSARY = {
     "网络": "Network", "图": "Graph", "序列": "Sequence", "Transformer": "Transformer",
     "机器": "Machine", "深度": "Deep", "学习": "Learning", "算法": "Algorithm",
     "数据": "Data", "文本": "Text", "多模态": "Multimodal", "图像": "Image",
+    # 扩展：覆盖 arXiv 计算机/交叉学科摘要高频词，提升未预置主题与摘要中文化质量
+    "方法": "Method", "模型": "Model", "框架": "Framework", "系统": "System",
+    "计算": "Computing", "视觉": "Vision", "语言": "Language", "语音": "Speech",
+    "识别": "Recognition", "检测": "Detection", "分割": "Segmentation",
+    "分类": "Classification", "聚类": "Clustering", "预测": "Prediction",
+    "生成": "Generation", "推理": "Reasoning", "规划": "Planning", "决策": "Decision",
+    "控制": "Control", "优化": "Optimization", "效率": "Efficiency", "性能": "Performance",
+    "鲁棒": "Robustness", "泛化": "Generalization", "可解释": "Interpretability",
+    "偏差": "Bias", "公平": "Fairness", "安全": "Security", "可信": "Trustworthy",
+    "标注": "Annotation", "无监督": "Unsupervised", "自监督": "Self-supervised",
+    "迁移": "Transfer", "蒸馏": "Distillation", "压缩": "Compression",
+    "提示": "Prompt", "上下文": "Context", "指令": "Instruction", "对话": "Dialogue",
+    "检索增强": "Retrieval Augmented Generation", "向量": "Vector", "嵌入": "Embedding",
+    "注意力": "Attention", "卷积": "Convolution", "循环": "Recurrent",
+    "扩散": "Diffusion", "强化": "Reinforcement", "模仿": "Imitation",
+    "博弈": "Game", "仿真": "Simulation", "机器人": "Robot", "具身": "Embodied",
+    "路径": "Path", "轨迹": "Trajectory", "时序": "Time Series", "时空": "Spatiotemporal",
+    "异常": "Anomaly", "推荐": "Recommendation", "排序": "Ranking", "搜索": "Search",
+    "广告": "Advertising", "社交": "Social", "知识": "Knowledge", "图谱": "Graph",
+    "因果": "Causal", "因果推断": "Causal Inference", "对抗": "Adversarial",
+    "隐私": "Privacy", "认证": "Authentication", "加密": "Encryption",
+    "边缘": "Edge", "分布式": "Distributed", "并行": "Parallel", "联邦": "Federated",
+    "硬件": "Hardware", "芯片": "Chip", "加速": "Acceleration",
+    "医学": "Medical", "临床": "Clinical", "生物": "Biological", "蛋白": "Protein",
+    "分子": "Molecular", "化学": "Chemistry", "物理": "Physics", "数学": "Mathematics",
+    "统计": "Statistical", "概率": "Probabilistic", "理论": "Theory", "证明": "Proof",
+    "基准": "Benchmark", "数据集": "Dataset", "指标": "Metric", "实验": "Experiment",
+    "消融": "Ablation", "可视化": "Visualization", "解释": "Explanation",
+    "智能": "Intelligence", "人工": "Artificial", "通用": "General",
+    "自动": "Automatic", "自主": "Autonomous", "交互": "Interaction",
+    "人类": "Human", "用户": "User", "群体": "Crowd", "社会": "Social",
+    "经济": "Economic", "金融": "Financial", "教育": "Education", "法律": "Legal",
+    "伦理": "Ethics", "治理": "Governance", "可持续": "Sustainable", "能源": "Energy",
+    "环境": "Environmental", "气候": "Climate", "交通": "Traffic", "城市": "Urban",
+    "安全": "Safety", "监控": "Surveillance", "取证": "Forensics",
 }
+
+# 摘要句式模板：把英文摘要常见主谓结构忠实转成中文（离线规则引擎）
+_SUMMARY_PATTERNS = [
+    (r"\bin this (?:paper|work|study)\b", "本文"),
+    (r"\bwe propose\b", "本文提出"),
+    (r"\bwe present\b", "本文提出"),
+    (r"\bwe introduce\b", "本文引入"),
+    (r"\bwe study\b", "本文研究"),
+    (r"\bwe investigate\b", "本文研究"),
+    (r"\bwe analyze\b", "本文分析"),
+    (r"\bwe evaluate\b", "本文评估"),
+    (r"\bwe demonstrate\b", "实验表明"),
+    (r"\bwe show\b", "结果表明"),
+    (r"\bwe find\b", "我们发现"),
+    (r"\bour results (?:show|demonstrate|suggest)\b", "结果显示"),
+    (r"\bexperimental results (?:show|demonstrate)\b", "实验结果表明"),
+    (r"\bexperiments (?:show|demonstrate)\b", "实验证明"),
+    (r"\bthe proposed (?:method|approach|model|framework)\b", "所提出的方法"),
+    (r"\bstate-of-the-art\b", "当前最优水平"),
+    (r"\boutperforms\b", "优于"),
+    (r"\bcompared (?:with|to)\b", "相较于"),
+    (r"\bnumber of\b", "若干"),
+    (r"\ba wide range of\b", "广泛的"),
+    (r"\bin order to\b", "为了"),
+    (r"\bhowever\b", "然而"),
+    (r"\bmoreover\b", "此外"),
+    (r"\bfurthermore\b", "进一步"),
+]
 
 _EN2ZH = {v.lower(): k for k, v in _GLOSSARY.items()}
 
@@ -170,11 +233,26 @@ class OfflineLLM(BaseLLM):
         en = _to_english(topic)
         words = [w for w in en.split() if len(w) > 2]
         unique = list(dict.fromkeys(words))
+        # 英文主题补中文对照说明，保证中英文覆盖（A1 验收项）
+        def _zh_hint(text: str) -> str:
+            hits = [zh for en_w, zh in sorted(_EN2ZH.items(), key=lambda kv: -len(kv[0]))
+                    if re.search(rf"\b{re.escape(en_w)}\b", text, re.I)]
+            seen_hint: set[str] = set()
+            out_hint = [h for h in hits if not (h in seen_hint or seen_hint.add(h))]
+            return "、".join(out_hint[:4])
+
+        zh_hint = _zh_hint(en)
+        topic_zh = topic if re.search(r"[\u4e00-\u9fff]", topic) else (
+            f"主题涉及{zh_hint}（{topic}）" if zh_hint else topic)
         groups = [
-            {"en": en, "zh": topic, "reason": "完整主题，覆盖核心概念，保证召回"},
-            {"en": " ".join(unique[:3]) + " Survey", "zh": "核心概念综述", "reason": "补充综述类文献，便于快速建立领域全貌"},
-            {"en": " ".join(unique[:2]) + " Application", "zh": "核心概念应用", "reason": "补充应用类文献，覆盖落地场景"},
-            {"en": " ".join(unique[1:4]) if len(unique) > 3 else en, "zh": "主题细分方向", "reason": "细化检索粒度，提升相关性"},
+            {"en": en, "zh": topic_zh,
+             "reason": f"完整主题，覆盖核心概念（{zh_hint or '主题原词'}）以保证召回"},
+            {"en": " ".join(unique[:3]) + " Survey", "zh": "核心概念综述",
+             "reason": "补充综述类文献，便于快速建立领域全貌（Survey 召回 survey/review 类论文）"},
+            {"en": " ".join(unique[:2]) + " Application", "zh": "核心概念应用",
+             "reason": "补充应用类文献，覆盖落地场景（Application 召回实证/应用论文）"},
+            {"en": " ".join(unique[1:4]) if len(unique) > 3 else en, "zh": "主题细分方向",
+             "reason": "调整词序与粒度，扩大同义表述覆盖，提升相关性召回"},
         ]
         # 去重并保证 3-5 组
         seen, out = set(), []
@@ -186,15 +264,23 @@ class OfflineLLM(BaseLLM):
 
     # --- 忠实于原文的抽取式中文摘要（F3）---
     def _summarize(self, p: dict) -> str:
+        """把原文摘要前 1-2 句做句式与术语的忠实转换，保留学术专名，不引入原文没有的结论。"""
         abstract = (p.get("abstract") or "").replace("\n", " ").strip()
         title = p.get("title") or ""
         sentences = re.split(r"(?<=[.!?])\s+", abstract)
         key = " ".join(sentences[:2])[:400]
-        # 规则式英译中（词典替换 + 保留术语），忠实摘录核心事实
+        if not key:
+            return f"该研究围绕「{title}」展开（原文摘要缺失，未作推测）。"
         zh = key
+        # 1) 常见主谓句式 → 中文骨架（忠实映射，不新增事实）
+        for pattern, cn in _SUMMARY_PATTERNS:
+            zh = re.sub(pattern, cn, zh, flags=re.I)
+        # 2) 术语词典替换（长词优先，避免 "Graph" 抢占 "Graph Neural Network"）
         for en, zhword in sorted(_EN2ZH.items(), key=lambda kv: -len(kv[0])):
             zh = re.sub(rf"\b{re.escape(en)}\b", zhword, zh, flags=re.I)
-        return f"该研究围绕「{title}」展开，摘要核心要点：{zh or key[:200]}"
+        # 3) 收尾规整：去掉多余空格，避免句首残留英文小写连接词
+        zh = re.sub(r"\s{2,}", " ", zh).strip()
+        return f"该研究围绕「{title}」：{zh}"
 
     # --- 报告（F4）---
     def _report(self, p: dict) -> str:
