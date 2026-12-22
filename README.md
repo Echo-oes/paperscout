@@ -3,12 +3,14 @@
 > **项目名**：PaperScout 智能文献调研助手　**作者**：学号-姓名（请替换为本人信息）
 > **教程来源**：Datawhale《Hello-Agents——从零开始构建你的智能体》第十六章毕业设计选题（https://tonydeng.github.io/hello-agents/）
 > **任务依据**：《Agents（课程实践）教学任务书——基于 Hello-Agents 的多智能体应用设计与实现》
-> **在线仓库**：https://github.com/Echo-oes/paperscout （20+ 次提交）
+> **在线仓库**：https://github.com/Echo-oes/paperscout （26 次提交）
 > **在线演示**：https://paperscout-research.app.workbuddy.host/?sharecode=OUOYOVFCBS （打开网址即可用，无需安装；`sharecode` 参数不能删）
 
 输入一个调研主题，PaperScout 自动完成**关键词生成 → 真实论文检索 → 相关性筛选 → 中文摘要 → 结构化报告**，并支持基于本次调研内容的对话追问。目标是把 2–3 小时的文献初调缩短到 5 分钟以内。
 
 不想装环境？直接打开上面的**在线演示**网址即可在浏览器里使用（底层为同一套多智能体核心与真实检索）。正式提交物仍以任务书要求为准，项目入口为 `main.py`。
+
+网页版实测说明：点「开始调研」或按回车均可发起任务；论文卡片标注「中文摘要」（线上离线模式由规则引擎忠实抽取，专业术语保留英文，不编造结论）；点标题会新标签页跳转到 arXiv 原文，用于验证引用真实可跳转；接口偶发 405/502 会自动重试 3 次。
 
 ---
 
